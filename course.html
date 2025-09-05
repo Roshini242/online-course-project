@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Popular Courses</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .custom-bg {
+      background: linear-gradient(to right, #007bff, #00c6ff);
+      color: white;
+    }
+    .modal.fade .modal-dialog {
+      transform: translateY(-30px);
+      transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    }
+    .modal.show .modal-dialog {
+      transform: translateY(0);
+    }
+    .modal-body ul {
+      padding-left: 1rem;
+    }
+    .modal-body ul li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+   <!-- Navbar start -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand --bs-navbar-color" href="#">My course</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link " href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">course</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact us</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+    </nav>
+
+<main class="container my-5">
+  <h2 class="text-center mb-4">Our Popular Courses</h2>
+  <div class="row g-4">
+    <!-- Course Cards -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow">
+        <img src="/images/course2.jpeg" class="card-img-top" alt="Web Development" />
+        <div class="card-body">
+          <h5 class="card-title">Web Development</h5>
+          <p class="card-text">Learn HTML, CSS, JavaScript & Bootstrap from scratch.</p>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal1">View More</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow">
+        <img src="/images/course5.jpeg" class="card-img-top" alt="Python Programming" />
+        <div class="card-body">
+          <h5 class="card-title">Python Programming</h5>
+          <p class="card-text">Master Python for software development, AI, and data science.</p>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal2">View More</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow">
+        <img src="/images/course4.jpeg" class="card-img-top" alt="Data Science" />
+        <div class="card-body">
+          <h5 class="card-title">Data Science</h5>
+          <p class="card-text">Explore data analysis, visualization, and machine learning.</p>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal3">View More</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow">
+        <img src="/images/course6.jpeg" class="card-img-top" alt="Machine Learning" />
+        <div class="card-body">
+          <h5 class="card-title">Machine Learning</h5>
+          <p class="card-text">Dive into supervised and unsupervised learning models.</p>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal4">View More</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow">
+        <img src="/images/course8.jpeg" class="card-img-top" alt="Cloud Computing" />
+        <div class="card-body">
+          <h5 class="card-title">Cloud Computing</h5>
+          <p class="card-text">Understand the fundamentals of cloud services and platforms.</p>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal5">View More</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow">
+        <img src="/images/course9.jpeg" class="card-img-top" alt="UI/UX Design" />
+        <div class="card-body">
+          <h5 class="card-title">UI/UX Design</h5>
+          <p class="card-text">Design user-friendly interfaces with Figma, Adobe XD, and UX practices.</p>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal6">View More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Modals -->
+<!-- Modal 1: Web Development -->
+<div class="modal fade" id="courseModal1" tabindex="-1" aria-labelledby="courseModal1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title"><i class="bi bi-code-slash me-2"></i> Web Development</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#web-overview">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#web-syllabus">Syllabus</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#web-reviews">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="web-overview">
+            <p>Build responsive, interactive websites using modern frontend tools:</p>
+            <ul>
+              <li>HTML, CSS, JavaScript from scratch</li>
+              <li>Responsive layouts with Bootstrap</li>
+              <li>Live projects with source code</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="web-syllabus">
+            <ul>
+              <li>Week 1: HTML Basics & Structure</li>
+              <li>Week 2: CSS Layouts & Styling</li>
+              <li>Week 3: Bootstrap Components</li>
+              <li>Week 4: JavaScript Interactivity</li>
+              <li>Week 5: Portfolio Project</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="web-reviews">
+            <p>🌟 "Best course for beginners!"</p>
+            <p>🌟 "Simple explanations and fun projects."</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="register.html" class="btn btn-success">Register Now</a>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Python Programming -->
+<div class="modal fade" id="courseModal2" tabindex="-1" aria-labelledby="courseModal2Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title"><i class="bi bi-terminal-dash me-2"></i> Python Programming</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#python-overview">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#python-syllabus">Syllabus</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#python-reviews">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="python-overview">
+            <ul>
+              <li>Basics of Python programming and syntax</li>
+              <li>OOPs, functions, modules, and packages</li>
+              <li>Mini projects, file handling, and error handling</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="python-syllabus">
+            <ul>
+              <li>Week 1: Python Basics</li>
+              <li>Week 2: Functions & Modules</li>
+              <li>Week 3: OOP and File I/O</li>
+              <li>Week 4: Error Handling & Projects</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="python-reviews">
+            <p>🌟 "Clear explanations and great examples."</p>
+            <p>🌟 "Loved the practice exercises!"</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="register.html" class="btn btn-success">Register Now</a>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: Data Science -->
+<div class="modal fade" id="courseModal3" tabindex="-1" aria-labelledby="courseModal3Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title"><i class="bi bi-bar-chart-line me-2"></i> Data Science</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ds-overview">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ds-syllabus">Syllabus</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ds-reviews">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="ds-overview">
+            <ul>
+              <li>Data analysis with pandas and NumPy</li>
+              <li>Data visualization with matplotlib and seaborn</li>
+              <li>Machine learning introduction with scikit-learn</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="ds-syllabus">
+            <ul>
+              <li>Week 1: Data Handling with Pandas</li>
+              <li>Week 2: Visualization & Stats</li>
+              <li>Week 3: ML Intro & Models</li>
+              <li>Week 4: Capstone Project</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="ds-reviews">
+            <p>🌟 "Practical and relevant course for beginners!"</p>
+            <p>🌟 "Real-world datasets were a big plus."</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="register.html" class="btn btn-success">Register Now</a>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4: Machine Learning -->
+<div class="modal fade" id="courseModal4" tabindex="-1" aria-labelledby="courseModal4Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title"><i class="bi bi-cpu me-2"></i> Machine Learning</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ml-overview">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ml-syllabus">Syllabus</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ml-reviews">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="ml-overview">
+            <ul>
+              <li>Supervised and Unsupervised learning models</li>
+              <li>Hands-on projects using real-world data</li>
+              <li>Scikit-learn and algorithm implementation</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="ml-syllabus">
+            <ul>
+              <li>Week 1: Regression Techniques</li>
+              <li>Week 2: Classification Algorithms</li>
+              <li>Week 3: Clustering Methods</li>
+              <li>Week 4: Final Project & Evaluation</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="ml-reviews">
+            <p>🌟 "A comprehensive intro to ML fundamentals."</p>
+            <p>🌟 "Challenging and rewarding exercises."</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="register.html" class="btn btn-success">Register Now</a>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: Cloud Computing -->
+<div class="modal fade" id="courseModal5" tabindex="-1" aria-labelledby="courseModal5Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title"><i class="bi bi-cloud-fill me-2"></i> Cloud Computing</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cloud-overview">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cloud-syllabus">Syllabus</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cloud-reviews">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="cloud-overview">
+            <ul>
+              <li>Cloud models: IaaS, PaaS, SaaS</li>
+              <li>Deployment on AWS, Azure, GCP</li>
+              <li>Cloud security, storage, and services</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="cloud-syllabus">
+            <ul>
+              <li>Week 1: Cloud Basics & Platforms</li>
+              <li>Week 2: Storage & Virtualization</li>
+              <li>Week 3: Cloud Deployment Tools</li>
+              <li>Week 4: Cloud Security and Projects</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="cloud-reviews">
+            <p>🌟 "Great overview of all major platforms."</p>
+            <p>🌟 "Helped me get started with AWS!"</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="register.html" class="btn btn-success">Register Now</a>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 6: UI/UX Design -->
+<div class="modal fade" id="courseModal6" tabindex="-1" aria-labelledby="courseModal6Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header custom-bg">
+        <h5 class="modal-title"><i class="bi bi-palette-fill me-2"></i> UI/UX Design</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#uiux-overview">Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#uiux-syllabus">Syllabus</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#uiux-reviews">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="uiux-overview">
+            <ul>
+              <li>Wireframing and mockups using Figma/Adobe XD</li>
+              <li>User research, accessibility, and design principles</li>
+              <li>Prototyping and testing methodologies</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="uiux-syllabus">
+            <ul>
+              <li>Week 1: Intro to UI/UX & Research</li>
+              <li>Week 2: Wireframes & Tools</li>
+              <li>Week 3: Design Systems & Usability</li>
+              <li>Week 4: Prototyping & Testing</li>
+            </ul>
+          </div>
+          <div class="tab-pane fade" id="uiux-reviews">
+            <p>🌟 "Loved the hands-on design challenges."</p>
+            <p>🌟 "Best intro course for aspiring designers."</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="register.html" class="btn btn-success">Register Now</a>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div> <!-- footer section -->
+     <footer class="bg-dark text-white pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+
+      <!-- About -->
+      <div class="col-md-3 mb-4">
+        <h5>About MyCourse</h5>
+        <p>
+          MyCourse is an online platform offering practical courses in tech and business for learners at every level.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="course.html" class="text-white text-decoration-none">Courses</a></li>
+          <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+          <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+          <li><a href="register.html" class="text-white text-decoration-none">Register</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-md-3 mb-4">
+        <h5>Contact Info</h5>
+        <p class="mb-1"><i class="bi bi-envelope"></i> support@mycourse.com</p>
+        <p class="mb-1"><i class="bi bi-telephone"></i> +91 98765 43210</p>
+        <p><i class="bi bi-geo-alt"></i> BIT Campus, Tamil Nadu, India</p>
+      </div>
+
+      <!-- Contact Through -->
+      <div class="col-md-3 mb-4">
+        <h5>Contact Through</h5>
+        <div class="d-flex gap-3">
+          <a href="https://wa.me/919876543210" target="_blank" class="text-white fs-5"><i class="bi bi-whatsapp"></i></a>
+          <a href="mailto:support@mycourse.com" class="text-white fs-5"><i class="bi bi-envelope-fill"></i></a>
+          <a href="tel:+919876543210" class="text-white fs-5"><i class="bi bi-telephone-fill"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+        </div>
+        <p class="mt-2">Feel free to reach out to us anytime!</p>
+      </div>
+
+    </div>
+
+    <hr class="bg-light" />
+
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 MyCourse. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
